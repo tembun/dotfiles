@@ -18,7 +18,11 @@ daemon -o /dev/null xbindkeys
 # Start the selection daemon for X11.
 daemon -o /dev/null xsd
 # Hide X pointer if it hasn't been active for a while.
-daemon -o /dev/null xhp
+# sleep(1) is needed as a simple workaround for new version of xhp, which does
+# XGrabKeyboard(3), which I believe doesn't really work properly when called
+# right after X(7) initialization - the program is running, but the cursor is
+# not hidden.
+(sleep 1; daemon -o /dev/null xhp) &
 # Run email-notifier daemon
 daemon -o /dev/null emn
 
