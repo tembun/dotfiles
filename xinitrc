@@ -1,3 +1,4 @@
+# -*- mode: bash-ts -*-
 # Turn the terminal bell off.
 xset b off
 # Set a bit faster keyboard rate.
