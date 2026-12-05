@@ -307,6 +307,12 @@ Intended for use in display-buffer-alist."
 (ido-everywhere t)
 (ido-ubiquitous-mode t)
 (setq ido-enable-flex-matching t)
+;; ido-like search ceases to work when there are too many items to display
+;; (30000 by default).  Without increasing maximum allowed limit, `M-x man`, for
+;; instance does not display results in ido-like fashion and prints a message:
+;; "ido-completing-read+: Falling back to ‘completing-read-default’ because there
+;; are more than 30000 items in COLLECTION (see `ido-cr+-max-items').".
+(setq ido-cr+-max-items 70000)
 ;; smex (ido mode for M-x)
 ;;
 (pkg/require 'smex)
