@@ -35,6 +35,19 @@
       `((".*" ,(expand-file-name user-backup-dir t))))
 (setq lock-file-name-transforms '(("\\`/.*/\\([^/]+\\)\\'" "/tmp/\\1" t)))
 
+;; Manipulating the files
+;;
+;; Writing (saving) files/regions
+(defun manip/write-dwim ()
+  "If the region is active - write-region, otherwise - (ido-)write-file."
+  (interactive)
+  (if mark-active
+      ;; call-interactive to preserve prompting for a filename and don't need to
+      ;; explicitly specify region boundaries.
+      (call-interactively #'write-region)
+    (ido-write-file)))
+(global-set-key (kbd "C-x C-w") #'manip/write-dwim)
+
 ;; Appearance
 ;;
 ;; Remove bells and whistles
