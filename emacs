@@ -698,3 +698,5 @@ don't have the formatting messed up."
     (error "Minibuffer is not active")))
 (global-set-key (kbd "C-c m b") #'minibuffer/focus)
 (setq completions-format 'one-column)
+(define-key minibuffer-local-completion-map (kbd "C-p") #'minibuffer-previous-completion)
+(define-key minibuffer-local-completion-map (kbd "C-n") #'minibuffer-next-completion)
