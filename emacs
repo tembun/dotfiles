@@ -627,10 +627,10 @@ don't have the formatting messed up."
 (defconst my/music-dir (expand-file-name "~/aud/mus"))
 ;; Open terminal in the music-directory (if exists).  If prefixed with C-u, open
 ;; in the current directory.
-(global-set-key (kbd "C-c t") #'(lambda ()
+(global-set-key (kbd "C-c m") #'(lambda ()
 				  (interactive)
 				  (term/bash (unless current-prefix-arg my/music-dir))))
-(global-set-key (kbd "C-x 4 t") #'(lambda ()
+(global-set-key (kbd "C-x 4 m") #'(lambda ()
 				    (interactive)
 				    (win/func-other #'(lambda ()
 							(interactive)
