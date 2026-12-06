@@ -600,6 +600,7 @@ don't have the formatting messed up."
 ;;
 ;; This is needed for bash(1) aliases to be available for {async-}shell-command.
 (setenv "BASH_ENV" "~/.bashrc")
+;; Prefix with C-u to create another shell buffer.
 (global-set-key (kbd "C-c s s") #'shell)
 (global-set-key (kbd "C-x 4 s s") #'(lambda ()
 				      (interactive)
