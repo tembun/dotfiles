@@ -169,8 +169,8 @@
 		    :weight bold)))
   "Face for info text anchors like NOTE, KLUDGE and so on.")
 (defvar vis/hl-text-anchors
-  '(("\\<\\(XXX\\|TODO\\|FIXME\\|BUG\\)\\>" 1 'face/text-anchor-urgent prepend)
-    ("\\<\\(NOTE\\|HACK\\|KLUDGE\\|WARN\\)\\>" 1 'face/text-anchor-info prepend)))
+  '(("\\<\\(XXX\\|TODO\\|FIXME\\|BUG\\)\\>" 1 'face/text-anchor-urgent (override t))
+    ("\\<\\(NOTE\\|HACK\\|KLUDGE\\|WARN\\)\\>" 1 'face/text-anchor-info (override t))))
 (define-minor-mode vis/hl-text-anchors-local-mode
   "Highlight text anchors like XXX, TODO, KLUDGE and so on in the buffer."
   :global t
