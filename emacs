@@ -682,12 +682,16 @@ don't have the formatting messed up."
 	       (win/display-buffer-use-some-window-dwim)
 	       (post-command-select-window . t)))
 
-;; Scratch buffer
+;; Temp buffer
 ;;
-(global-set-key (kbd "C-c s p") #'scratch-buffer)
-(global-set-key (kbd "C-x 4 s p") #'(lambda ()
+(defun temp/open ()
+  "Switch to a temporary (*temp*) buffer."
+  (interactive)
+  (switch-to-buffer "*temp*"))
+(global-set-key (kbd "C-c p") #'temp/open)
+(global-set-key (kbd "C-x 4 p") #'(lambda ()
 				      (interactive)
-				      (win/func-other #'scratch-buffer)))
+				      (win/func-other #'temp/open)))
 
 ;; Minibuffer
 ;;
