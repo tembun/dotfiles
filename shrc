@@ -1,3 +1,5 @@
+# -*- mode: bash-ts -*-
+
 # Hijacked from subr.sh
 check_prog()
 {

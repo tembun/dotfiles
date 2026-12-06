@@ -1,3 +1,5 @@
+# -*- mode: bash-ts -*-
+
 SHRC="${HOME}/.bashrc"
 test -f "${SHRC}" && . "${SHRC}"
 
