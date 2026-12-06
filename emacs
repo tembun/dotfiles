@@ -692,6 +692,7 @@ don't have the formatting messed up."
 (global-set-key (kbd "C-x 4 p") #'(lambda ()
 				      (interactive)
 				      (win/func-other #'temp/open)))
+(setq initial-buffer-choice #'temp/open)
 
 ;; Minibuffer
 ;;
