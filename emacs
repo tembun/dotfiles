@@ -666,7 +666,6 @@ don't have the formatting messed up."
 
 ;; Image
 ;;
-
 (defun img/dimensions-modeline ()
   "Return original image dimensions in pixels."
   (when (and (derived-mode-p 'image-mode)
