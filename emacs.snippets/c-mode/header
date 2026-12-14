@@ -2,7 +2,7 @@
 # name: .h header file skeleton
 # key: h
 # --
-#ifndef _$1_H_
-#define _$1_H_
+#ifndef ${1:`(upcase (replace-regexp-in-string "\\." "_" (file-name-nondirectory (buffer-file-name))))`_}
+#define $1
 $0
-#endif /* _$1_H_ */
+#endif /* $1 */
