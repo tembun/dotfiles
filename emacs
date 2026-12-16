@@ -475,8 +475,20 @@ don't have the formatting messed up."
 
 ;; Major modes
 ;;
+;; Org
+(setq org-agenda-files '("~/var/agenda/todo.org"))
+(setq org-refile-targets '((org-agenda-files :maxlevel . 9)))
+(global-set-key (kbd "C-c a") #'org-agenda)
+(setq org-archive-mark-done t)
+(setq org-agenda-start-with-archives-mode t)
+(setq org-insert-heading-respect-content t)
+(setq org-log-done 'time)
+(setq org-log-into-drawer t)
+(setq org-todo-keywords
+      '((sequence "TODO(t)" "WAIT(w!)" "|" "DONE(d!)")))
 ;; Treesitter setup
 (setopt treesit-enabled-modes t)
+(add-to-list 'major-mode-remap-alist '(c-mode))
 (setq treesit-auto-install-grammar 'always)
 
 ;; Elisp
