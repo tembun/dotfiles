@@ -696,10 +696,11 @@ don't have the formatting messed up."
 
 ;; Temp buffer
 ;;
+(defvar temp/buffer-name "temp")
 (defun temp/open ()
   "Switch to a temporary (*temp*) buffer."
   (interactive)
-  (switch-to-buffer "*temp*"))
+  (switch-to-buffer (format "*%s*" temp/buffer-name)))
 (global-set-key (kbd "C-c i") #'temp/open)
 (global-set-key (kbd "C-x 4 i") #'(lambda ()
 				      (interactive)
