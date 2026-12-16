@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: compile-commands
+# key: compile
+# expand-env: ((yas-indent-line 'fixed))
+# --
+((nil
+  . ((eval . (let ((compile-cmds '("$1"$2)))
+	       (setq-local compile-command (car compile-cmds))
+	       (setq compile-history (append compile-cmds compile-history)))))))$0
