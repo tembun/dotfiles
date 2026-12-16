@@ -73,6 +73,25 @@
    "-*-terminus-bold-normal-normal-*-18-*-*-*-*-*-iso10646-1"
    nil t))
 (add-hook 'emacs-startup-hook #'font/set)
+(defun font/scale-max ()
+  "Scales font size to the de-facto maximum value (for my Terminus font)."
+  (interactive)
+  (text-scale-set 3))
+(defun font/scale-buffers-initially (patterns)
+  (when (and
+	 (seq-some
+	  (lambda (pattern)
+	    (or (string-match-p pattern (buffer-name))
+		(and buffer-file-name
+		     (string-match-p pattern buffer-file-name))))
+	  patterns)
+	 (not (local-variable-p 'font-scale-initialized)))
+    (setq-local font-scale-initialized t)
+    (font/scale-max)))
+(add-hook 'after-change-major-mode-hook
+	  #'(lambda ()
+	      (font/scale-buffers-initially (list temp/buffer-name
+						  git-commit-filename-regexp))))
 ;; Line numbers
 ;;
 ;; 'visual is the same as 'relative, but counts visual screen rows - it's more
