@@ -688,8 +688,8 @@ don't have the formatting messed up."
   "Switch to a temporary (*temp*) buffer."
   (interactive)
   (switch-to-buffer "*temp*"))
-(global-set-key (kbd "C-c p") #'temp/open)
-(global-set-key (kbd "C-x 4 p") #'(lambda ()
+(global-set-key (kbd "C-c i") #'temp/open)
+(global-set-key (kbd "C-x 4 i") #'(lambda ()
 				      (interactive)
 				      (win/func-other #'temp/open)))
 (setq initial-buffer-choice #'temp/open)
