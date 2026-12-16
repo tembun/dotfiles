@@ -670,10 +670,10 @@ don't have the formatting messed up."
 (defun img/dimensions-modeline ()
   "Return original image dimensions in pixels."
   (when (and (derived-mode-p 'image-mode)
-             buffer-file-name
-             (file-exists-p buffer-file-name))
+	     buffer-file-name
+	     (file-exists-p buffer-file-name))
     (let* ((image (create-image buffer-file-name))
-           (size (image-size image t)))
+	   (size (image-size image t)))
       (format " %d×%d" (car size) (cdr size)))))
 ;; Buffer menu
 ;;
