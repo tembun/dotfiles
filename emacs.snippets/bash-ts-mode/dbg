@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: debug log
+# key: dbg
+# expand-env: ((yas-indent-line 'fixed))
+# --
+echo "XXX: \$(basename -- "\${0}" ".sh"):\${LINENO}: $1" 1>&2$0
