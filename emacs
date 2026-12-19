@@ -378,7 +378,7 @@ Intended for use in display-buffer-alist."
 (add-hook 'after-change-major-mode-hook
 	  #'(lambda()
 	      (local-set-key (kbd "DEL") #'delete-backward-char)))
-(global-set-key (kbd "C-M-;") #'comment-line)
+(global-set-key (kbd "C-M-;") #'comment-dwim)
 (global-set-key (kbd "C-<return>") #'default-indent-new-line)
 (global-set-key (kbd "M-u") #'upcase-dwim)
 (global-set-key (kbd "M-l") #'downcase-dwim)
