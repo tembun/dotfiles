@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: getopts skeleton
+# key: opts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+local o=""$1
+_OLD_OPTIND=\${OPTIND}; OPTIND=1
+while getopts "$2" o; do
+	case "\${o}" in
+	$3)	$4 ;;$5
+	esac
+done
+shift \$((OPTIND - 1)); OPTIND="\${_OLD_OPTIND}"$0

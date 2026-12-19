@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: getopts-subr.sh skeleton
+# key: optssubr
+# expand-env: ((yas-indent-line 'fixed))
+# --
+local o=""$1
+eval "\${BEFORE_OPTS_EVAL}"
+while getopts "$2" o; do
+	case "\${o}" in
+	$3)	$4 ;;$5
+	esac
+done
+eval "\${AFTER_OPTS_EVAL}"$0
