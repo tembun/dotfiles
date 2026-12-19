@@ -1,6 +1,7 @@
 # -*- mode: snippet -*-
 # name: getopts-subr.sh skeleton
-# key: optssubr
+# key: opts
+# condition: (string-match-p "libexec/subr\\.sh\"" (buffer-string))
 # expand-env: ((yas-indent-line 'fixed))
 # --
 local o=""$1
