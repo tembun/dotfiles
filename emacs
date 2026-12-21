@@ -147,7 +147,7 @@
 		 (let ((now (current-time)))
 		   (concat
 		    (propertize
-		     (format-time-string "%a %d %b ")
+		     (format-time-string "%a %b %d ")
 		     'face `(:foreground
 			     ;; Make date the same color as function name.
 			     ,(face-foreground 'font-lock-function-name-face nil t)))
