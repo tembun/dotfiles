@@ -1,6 +1,7 @@
 # -*- mode: snippet -*-
-# name: debug print statement
+# name: Userspace debug printf(3) statement
 # key: dbg
+# condition: (not (string-match-p ".*/sys/.*" (buffer-file-name)))
 # expand-env: ((yas-indent-line 'fixed))
 # --
 fprintf(stderr, "%s():%d$1\n", __func__, __LINE__$2);$0

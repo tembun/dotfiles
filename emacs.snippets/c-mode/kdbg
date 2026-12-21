@@ -1,5 +1,7 @@
 # -*- mode: snippet -*-
 # name: Kernel debug printf(9) statement
-# key: kdbg
+# key: dbg
+# condition: (string-match-p ".*/sys/.*" (buffer-file-name))
+# expand-env: ((yas-indent-line 'fixed))
 # --
 printf("%s():%d$1\n", __func__, __LINE__$2);$0
