@@ -562,6 +562,24 @@ don't have the formatting messed up."
   (c-set-offset 'substatement style/tab-width)
   (c-set-offset 'substatement-open style/indent-offset))
 (add-hook 'c-mode-hook #'c/style)
+(defun c/switch-header-impl ()
+  "Switch between C header and implementation (create if one doesn't exist)."
+  (interactive)
+  (if-let ((file buffer-file-name))
+      (let* ((ext (downcase (or (file-name-extension file) "")))
+	     (target-ext (pcase ext
+			   ("h" "c")
+			   ("c" "h"))))
+	(if target-ext
+	    (let ((target (concat (file-name-sans-extension file)
+				  "." target-ext)))
+	      (if (or (file-exists-p target)
+		      (y-or-n-p (format "Create %s? " target)))
+		  (find-file target)))
+	  (message "Not a C source/header file: %s" file)))
+    (message "Current buffer is not backed by a file")))
+(define-key c-mode-map (kbd "M-o") #'c/switch-header-impl)
+(define-key c++-mode-map (kbd "M-o") #'c/switch-header-impl)
 
 ;; sh
 ;;
