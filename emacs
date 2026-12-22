@@ -367,6 +367,19 @@ Intended for use in display-buffer-alist."
 (setq helm-follow-mode-persistent t)
 (global-set-key (kbd "C-x f") #'helm-do-grep-ag)
 (global-set-key (kbd "C-x C-x") #'helm-resume)
+(defvar helm/headers-dirs "/usr/include /usr/local/include")
+(defun helm/search-in-headers ()
+  "Search through C header files."
+  (interactive)
+  (let ((default-directory "/")
+	(helm-ff-default-directory "/")
+	(helm-grep-ag-command
+	 (replace-regexp-in-string
+	  "%s\\s-*$"
+	  helm/headers-dirs
+	  helm-grep-ag-command)))
+    (helm-grep-ag-1 "/" nil)))
+(global-set-key (kbd "M-h") #'helm/search-in-headers)
 ;; Searching the things at point
 ;;
 ;; Swap two default keybindings: `thing` searches for the all substring matches,
