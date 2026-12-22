@@ -350,6 +350,9 @@ Intended for use in display-buffer-alist."
 (pkg/require 'smex)
 (global-set-key (kbd "M-x") #'smex)
 (global-set-key (kbd "M-X") #'smex-major-mode-commands)
+;; imenu
+;;
+(global-set-key (kbd "M-i") #'imenu)
 ;; projectile
 ;;
 (pkg/require 'projectile)
