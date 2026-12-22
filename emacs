@@ -542,6 +542,8 @@ don't have the formatting messed up."
 
 ;; C
 ;;
+(add-to-list 'major-mode-remap-alist '(c-mode))
+(add-to-list 'major-mode-remap-alist '(c-or-c++-mode))
 (defun c/style ()
   (style/setup-indent)
   (setq indent-tabs-mode t)
