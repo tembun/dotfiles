@@ -699,7 +699,7 @@ don't have the formatting messed up."
 
 ;; Compilation
 ;;
-(setq compilation-scroll-output t)
+(setq compilation-scroll-output nil)
 (setq next-error-highlight 1.2)
 (add-to-list 'display-buffer-alist
 	     '((derived-mode . compilation-mode)
