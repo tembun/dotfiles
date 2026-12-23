@@ -219,6 +219,18 @@
   (interactive)
   (setq-local indent-tabs-mode t)
   (setq-local tab-width style/tab-width))
+;; If the region is indented with whitespaces (not tabs), but the indentation
+;; itself is technically correct, just indent-region won't change spaces to tabs.
+;; The simple solution for this is to forcefully remove existing indentation and
+;; then indent-region.
+(defun style/indent-region (start end)
+  "Remove all current indentation and re-indent again to make sure the indentation is proper."
+  (interactive "r")
+  (if (derived-mode-p 'fundamental-mode)
+      (message "Indentation is not supported in fundamental-mode")
+    (indent-rigidly start end -100)
+    (indent-region start end)))
+(global-set-key (kbd "C-M-\\") #'style/indent-region)
 ;; Auto line wrapping
 ;;
 (auto-fill-mode 0)
@@ -413,7 +425,7 @@ Intended for use in display-buffer-alist."
 (defun ed/indent-after-function (func)
   (let ((start (point)))
     (funcall func)
-    (indent-region start (point))))
+    (style/indent-region start (point))))
 ;; Duplicating the line
 ;;
 (defun ed/duplicate-current-line ()
