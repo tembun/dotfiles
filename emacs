@@ -656,7 +656,7 @@ don't have the formatting messed up."
 					     :background "#41434a"
 					     :foreground "#dedede")))))
 (defun magit/copy-commit-info ()
-  "Copy information about focused commit ('%s ("%s")', short hash, subject line)."
+  "Copy information about focused commit ('%s (\"%s\")', short hash, subject line)."
   (interactive)
   (if-let ((commit
 	    (or (magit-section-value-if '(commit module-commit))
