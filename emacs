@@ -49,6 +49,10 @@
     (ido-write-file)))
 (global-set-key (kbd "C-x C-w") #'manip/write-dwim)
 
+;; Unsetting default keybindings
+;;
+(global-unset-key (kbd "C-x m"))	; By default it's used for compose-mail
+
 ;; Appearance
 ;;
 ;; Remove bells and whistles
