@@ -23,6 +23,7 @@
 ;;
 ;; Put changes done from the editor into a separate file
 (setq custom-file "~/.emacs.d/custom.el")
+(load custom-file 'noerror)
 ;; Various credentials
 (setq auth-sources '("~/.authinfo"))
 ;; Backups, auto-saves, locks
