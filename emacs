@@ -655,7 +655,7 @@ don't have the formatting messed up."
  '(magit-diff-context-highlight ((t (:extend t
 					     :background "#41434a"
 					     :foreground "#dedede")))))
-(defun magit/copy-commit-info ()
+(defun magit/copy-commit-info-dwim ()
   "Copy information about focused commit ('%s (\"%s\")', short hash, subject line)."
   (interactive)
   (if-let ((commit
@@ -668,7 +668,7 @@ don't have the formatting messed up."
 		    commit)))
 	(kill-new (message "%s" value)))
     (call-interactively #'ed/kill-ring-save-dwim)))
-(define-key magit-mode-map (kbd "M-w") #'magit/copy-commit-info)
+(define-key magit-mode-map (kbd "M-w") #'magit/copy-commit-info-dwim)
 
 ;; Compilation
 ;;
