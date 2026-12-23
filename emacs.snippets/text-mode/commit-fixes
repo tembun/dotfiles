@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: Commit "Fixes" field
+# key: fi
+# expand-env: ((yas-indent-line 'fixed))
+# --
+Fixes:	$0
