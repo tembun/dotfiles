@@ -194,8 +194,8 @@
   "Highlight text anchors like XXX, TODO, KLUDGE and so on in the buffer."
   :global t
   (if vis/hl-text-anchors-local-mode
-      (font-lock-add-keywords nil vis/hl-text-anchors)
-    (font-lock-remove-keywords nil vis/hl-text-anchors))
+      (font-lock-add-keywords nil vis/hl-text-anchors 'append)
+    (font-lock-remove-keywords nil vis/hl-text-anchors 'append))
   (when (bound-and-true-p font-lock-mode)
     (if (fboundp 'font-lock-flush)
 	(font-lock-flush)
