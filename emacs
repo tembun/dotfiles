@@ -175,8 +175,8 @@
 			      indentation space-after-tab))
 (global-whitespace-mode 1)
 (global-set-key (kbd "C-c w s") #'whitespace-mode)
-;;
 ;; Highlighting text anchors like XXX, TODO, KLUDGE and so on.
+;;
 (defface face/text-anchor-urgent
   '((t (:foreground "white"
 		    :background "red"
