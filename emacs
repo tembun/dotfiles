@@ -654,6 +654,20 @@ don't have the formatting messed up."
  '(magit-diff-context-highlight ((t (:extend t
 					     :background "#41434a"
 					     :foreground "#dedede")))))
+(defun magit/copy-commit-info ()
+  "Copy information about focused commit ('%s ("%s")', short hash, subject line)."
+  (interactive)
+  (if-let ((commit
+	    (or (magit-section-value-if '(commit module-commit))
+		(and (derived-mode-p 'magit-revision-mode)
+		     magit-buffer-revision))))
+      (let ((value (magit-git-string
+		    "log" "-n" "1"
+		    "--pretty=%h (\"%s\")"
+		    commit)))
+	(kill-new (message "%s" value)))
+    (call-interactively #'ed/kill-ring-save-dwim)))
+(define-key magit-mode-map (kbd "M-w") #'magit/copy-commit-info)
 
 ;; Compilation
 ;;
