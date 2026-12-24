@@ -23,10 +23,6 @@ daemon -o /dev/null xsd
 # not hidden.
 (sleep 1; daemon -o /dev/null xhp) &
 daemon -o /dev/null emn
-# Start the battery monitor.
-# A little delay before execution bacause drawing an X-window
-# immediately after startup doesn't always work correctly.
-(sleep 1 && batd) &
 
 if which emacs 2>/dev/null; then
 	start_cmd="emacs"
