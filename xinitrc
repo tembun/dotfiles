@@ -12,7 +12,7 @@ xset r rate 160 35
 # `xmodmap' will not work (it'll like be overwritten by later
 # call of `setxkbmap', that is done automatically).
 setxkbmap
-xmodmap ~/.config/Xmodmap
+xmodmap "${HOME}/.config/Xmodmap"
 
 daemon -o /dev/null xbindkeys
 daemon -o /dev/null xsd
@@ -24,19 +24,25 @@ daemon -o /dev/null xsd
 (sleep 1; daemon -o /dev/null xhp) &
 daemon -o /dev/null emn
 
-if which emacs 2>/dev/null; then
-	start_cmd="emacs"
-elif which tmux 2>/dev/null; then
-	if tmux has-session 2>/dev/null; then
-		tmux_cmd="tmux attach"
+xrdb -load "${HOME}/.Xdefaults"
+
+EMACS="emacs"
+TMUX="tmux"
+XTERM="xterm"
+if which "${EMACS}" 2>/dev/null; then
+	start_cmd="${EMACS}"
+elif which "${TMUX}" 2>/dev/null; then
+	if "${TMUX}" has-session 2>/dev/null; then
+		tmux_cmd="${TMUX} attach"
 	else
-		tmux_cmd="tmux"
+		tmux_cmd="${TMUX}"
 	fi
-	start_cmd="xterm -e '${tmux_cmd}'"
+	start_cmd="${XTERM} -e '${tmux_cmd}'"
 fi
 
-xrdb -load ~/.Xdefaults
 if [ -n "${start_cmd}" ]; then
 	${start_cmd} &
 fi
-exec dwm
+
+WM="dwm"
+exec "${WM}"
