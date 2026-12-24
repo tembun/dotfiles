@@ -19,6 +19,9 @@ xrdb -load "${HOME}/.Xdefaults"
 X_DAEMONS="xbindkeys xsd xhp emn"
 DAEMONS="${X_DAEMONS}"
 for daemon in ${DAEMONS}; do
+	if pgrep -qf "${daemon}"; then
+		continue
+	fi
 	daemon -o /dev/null "${daemon}"
 done
 
