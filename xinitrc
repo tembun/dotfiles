@@ -16,12 +16,7 @@ xmodmap "${HOME}/.config/Xmodmap"
 
 daemon -o /dev/null xbindkeys
 daemon -o /dev/null xsd
-# Hide X pointer if it hasn't been active for a while.
-# sleep(1) is needed as a simple workaround for new version of xhp, which does
-# XGrabKeyboard(3), which I believe doesn't really work properly when called
-# right after X(7) initialization - the program is running, but the cursor is
-# not hidden.
-(sleep 1; daemon -o /dev/null xhp) &
+daemon -o /dev/null xhp
 daemon -o /dev/null emn
 
 xrdb -load "${HOME}/.Xdefaults"
