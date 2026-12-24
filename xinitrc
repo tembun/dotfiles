@@ -41,4 +41,8 @@ if [ -n "${start_cmd}" ]; then
 fi
 
 WM="dwm"
-exec "${WM}"
+"${WM}"
+
+for daemon in ${DAEMONS}; do
+	pkill -f "${daemon}"
+done
