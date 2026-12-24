@@ -14,12 +14,13 @@ xset r rate 160 35
 setxkbmap
 xmodmap "${HOME}/.config/Xmodmap"
 
-daemon -o /dev/null xbindkeys
-daemon -o /dev/null xsd
-daemon -o /dev/null xhp
-daemon -o /dev/null emn
-
 xrdb -load "${HOME}/.Xdefaults"
+
+X_DAEMONS="xbindkeys xsd xhp emn"
+DAEMONS="${X_DAEMONS}"
+for daemon in ${DAEMONS}; do
+	daemon -o /dev/null "${daemon}"
+done
 
 EMACS="emacs"
 TMUX="tmux"
