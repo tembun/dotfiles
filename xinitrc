@@ -1,4 +1,5 @@
 # -*- mode: bash-ts -*-
+
 # Turn the terminal bell off.
 xset b off
 # Set a bit faster keyboard rate.
@@ -13,9 +14,7 @@ xset r rate 160 35
 setxkbmap
 xmodmap ~/.config/Xmodmap
 
-# Custom keybindings (see ~/.xbindkeysrc).
 daemon -o /dev/null xbindkeys
-# Start the selection daemon for X11.
 daemon -o /dev/null xsd
 # Hide X pointer if it hasn't been active for a while.
 # sleep(1) is needed as a simple workaround for new version of xhp, which does
@@ -23,9 +22,7 @@ daemon -o /dev/null xsd
 # right after X(7) initialization - the program is running, but the cursor is
 # not hidden.
 (sleep 1; daemon -o /dev/null xhp) &
-# Run email-notifier daemon
 daemon -o /dev/null emn
-
 # Start the battery monitor.
 # A little delay before execution bacause drawing an X-window
 # immediately after startup doesn't always work correctly.
