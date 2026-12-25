@@ -4,7 +4,7 @@
 # expand-env: ((yas-indent-line 'fixed))
 # --
 CC =			cc
-CFLAGS_CHECK =		-Wall -Wpedantic
+CFLAGS_CHECK =		-Wall -Wextra -Wpedantic
 CFLAGS =
 CFLAGS_RELEASE =	\${CFLAGS_CHECK} -O2 -DNDEBUG
 CFLAGS_DBG =
