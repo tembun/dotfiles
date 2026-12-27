@@ -4,21 +4,22 @@
 # expand-env: ((yas-indent-line 'fixed))
 # --
 CC =			cc
-CFLAGS =		-Wall -Wextra -Wpedantic
+PKGS=			$1
+CFLAGS =		-Wall -Wextra -Wpedantic \`pkg-config --cflags \${PKGS}\`
 CFLAGS_RELEASE =	\${CFLAGS} -O2 -DNDEBUG
 CFLAGS_DEBUG =		\${CFLAGS} -g
 CFLAGS_DEV =		\${CFLAGS}
 CFLAGS_PREPROC = 	\${CFLAGS} -E
-INCS =			-I/usr/local/include$4
-LIBS =			-L/usr/local/lib$5
+INCS =			-I/usr/local/include$5
+LIBS =			-L/usr/local/lib \`pkg-config --libs \${PKGS}\`$6
 PREFIX =		/usr/local
 BINDIR =		bin
 BIN_MODE =		0755
 STRIP =		strip
-SRC =			$1.c$2
-HEADERS =		$3
+SRC =			$2.c$3
+HEADERS =		$4
 SRC_ALL =		\${SRC} \${HEADERS}
-BIN =			$1
+BIN =			$2
 
 all: dev
 
