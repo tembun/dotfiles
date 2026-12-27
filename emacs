@@ -397,7 +397,11 @@ Intended for use in display-buffer-alist."
 (global-set-key (kbd "M-X") #'smex-major-mode-commands)
 ;; imenu
 ;;
-(global-set-key (kbd "M-i") #'imenu)
+(global-set-key (kbd "M-i") #'(lambda ()
+				(interactive)
+				(if current-prefix-arg
+				    (helm-imenu-in-all-buffers)
+				  (helm-imenu))))
 ;; projectile
 ;;
 (pkg/require 'projectile)
