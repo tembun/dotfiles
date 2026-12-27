@@ -142,6 +142,18 @@
 		(:eval (img/dimensions-modeline))
 		;; The current version control system state (branch, for Git)
 		(vc-mode vc-mode)
+		;; Display the line[s] the buffer is narrowed to (if it is)
+		(:eval
+		 (when (buffer-narrowed-p)
+		   (let* ((narrow-start (line-number-at-pos (point-min) t))
+			 (narrow-end (line-number-at-pos (max (point-min) (1- (point-max))) t))
+			 (format-str (if (= narrow-start narrow-end)
+					 " <%d>"
+				       " <%d, %d>"))
+			 (format-args (if (= narrow-start narrow-end)
+				   (list narrow-start)
+				 (list narrow-start narrow-end))))
+		     (apply #'format format-str format-args))))
 		;; Align everything below to the right edge
 		mode-line-format-right-align
 		battery-mode-line-string
