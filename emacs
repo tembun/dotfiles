@@ -324,12 +324,28 @@ Intended for use in display-buffer-alist."
 (global-set-key (kbd "M-=") #'scroll/down-other-window)
 ;; Regions
 ;;
+(defun region/whole-buffer-selected-p ()
+  "If the active region covers the entire buffer."
+  (and (region-active-p)
+       (= (region-beginning) (point-min))
+       (= (region-end) (point-max))))
 (global-set-key (kbd "C-M-=") #'count-words-region)
 ;; expand-region
 ;;
 (pkg/require 'expand-region)
 (global-set-key (kbd "C-M-SPC") #'er/expand-region)
 (global-set-key (kbd "M-SPC") #'er/contract-region)
+;; Narrowing
+;;
+(put 'narrow-to-region 'disabled nil)
+(defun narrow/narrow-widen-dwim ()
+  "Narrow to the active region or widen."
+  (interactive)
+  (if (and (region-active-p)
+	   (not (region/whole-buffer-selected-p)))
+      (narrow-to-region (region-beginning) (region-end))
+    (widen)))
+(global-set-key (kbd "C-x n") #'narrow/narrow-widen-dwim)
 ;; Undo/redo
 ;;
 (pkg/require 'undo-tree)
