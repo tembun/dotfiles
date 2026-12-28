@@ -4,4 +4,4 @@
 # condition: (not (string-match-p ".*/sys/.*" (buffer-file-name)))
 # expand-env: ((yas-indent-line 'fixed))
 # --
-fprintf(stderr, "XXX: %s():%d$1\n", __func__, __LINE__$2);$0
+fprintf(stderr, "%s:%d: %s(): XXX$1\n", __FILE__, __LINE__, __func__$2);$0
