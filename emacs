@@ -420,15 +420,15 @@ Intended for use in display-buffer-alist."
   "Search matches in specified paths."
   (interactive)
   (let ((default-directory "/")
-	(helm-ff-default-directory "/")
+	(helm-ff-default-directory default-directory)
 	(helm-grep-ag-command
 	 (replace-regexp-in-string
 	  "%s\\s-*$"
 	  (or paths
 	      (let ((input (read-from-minibuffer "Paths to search: ")))
-		(if (string-empty-p input) "/" input)))
+		(if (string-empty-p input) default-directory input)))
 	  helm-grep-ag-command)))
-    (helm-grep-ag-1 "/" nil)))
+    (helm-grep-ag-1 default-directory nil)))
 (defvar helm/headers-dirs "/usr/include /usr/local/include")
 (defun helm/search-headers ()
   "Search through C header files."
