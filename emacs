@@ -644,7 +644,8 @@ don't have the formatting messed up."
   (c-set-offset 'statement-block-intro style/tab-width)
   (c-set-offset 'statement-case-intro style/tab-width)
   (c-set-offset 'substatement style/tab-width)
-  (c-set-offset 'substatement-open style/indent-offset))
+  (c-set-offset 'substatement-open style/indent-offset)
+  (c-set-offset 'comment-intro 0))
 (add-hook 'c-mode-hook #'c/style)
 (defun c/switch-header-impl ()
   "Switch between C header and implementation (create if one doesn't exist)."
