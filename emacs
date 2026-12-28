@@ -457,6 +457,29 @@ Intended for use in display-buffer-alist."
 (global-set-key (kbd "C-<return>") #'default-indent-new-line)
 (global-set-key (kbd "M-u") #'upcase-dwim)
 (global-set-key (kbd "M-l") #'downcase-dwim)
+(defun ed/comment-patterns (&optional pattern)
+  "Comment out lines matching pattern (or \"XXX\" by default)"
+  (interactive)
+  (let* ((default-pattern "XXX")
+	 (pattern (or pattern
+		      (let ((input (read-from-minibuffer
+				    (format "Patterns to comment [%s]: " default-pattern))))
+			(if (string-empty-p input) default-pattern input))))
+	 (count 0))
+    (save-window-excursion
+      (save-mark-and-excursion
+	(atomic-change-group
+	  (goto-char (point-min))
+	  (while (re-search-forward pattern nil t)
+	    (setq count (1+ count))
+	    (comment-region (line-beginning-position)
+			    (line-end-position))))))
+    (if (= count 0)
+	(message "No matches found for: %s" pattern)
+      (message "Commented %d line%s matching: %s"
+	       count (if (= count 1) "" "s") pattern))))
+(global-set-key (kbd "M-\\") #'ed/comment-patterns)
+
 ;; Helpers
 ;;
 (defun ed/check-empty-line ()
