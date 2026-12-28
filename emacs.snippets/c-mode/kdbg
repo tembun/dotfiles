@@ -4,4 +4,4 @@
 # condition: (string-match-p ".*/sys/.*" (buffer-file-name))
 # expand-env: ((yas-indent-line 'fixed))
 # --
-printf("%s():%d$1\n", __func__, __LINE__$2);$0
+printf("XXX: %s():%d$1\n", __func__, __LINE__$2);$0
