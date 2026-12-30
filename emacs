@@ -457,8 +457,8 @@ Intended for use in display-buffer-alist."
 (global-set-key (kbd "C-<return>") #'default-indent-new-line)
 (global-set-key (kbd "M-u") #'upcase-dwim)
 (global-set-key (kbd "M-l") #'downcase-dwim)
-(defun ed/comment-patterns (&optional pattern)
-  "Comment out lines matching pattern (or XXX by default)"
+(defun ed/comment-lines (&optional pattern)
+  "Comment out lines matching pattern (or XXX by default)."
   (interactive)
   (let* ((default-pattern "XXX")
 	 (pattern (or pattern
@@ -478,7 +478,25 @@ Intended for use in display-buffer-alist."
 	(message "No matches found for: %s" pattern)
       (message "Commented %d line%s matching: %s"
 	       count (if (= count 1) "" "s") pattern))))
-(global-set-key (kbd "M-\\") #'ed/comment-patterns)
+(defun ed/flush-lines (&optional pattern)
+  "Flush lines matching pattern (or XXX by default)."
+  (interactive)
+  (let* ((default-pattern "XXX")
+	 (pattern (or pattern
+		     (let ((input (read-from-minibuffer (format "Patterns to flush [%s]: " default-pattern))))
+		       (if (string-empty-p input) default-pattern input)))))
+    (save-mark-and-excursion
+      (atomic-change-group
+	(unless (eq buffer-undo-list t)
+	  (push (point) buffer-undo-list))
+	(goto-char (point-min))
+	(redisplay)
+	(flush-lines pattern (point-min) (point-max))))))
+(global-set-key (kbd "M-\\") #'(lambda ()
+				 (interactive)
+				 (if current-prefix-arg
+				     (ed/flush-lines)
+				   (ed/comment-lines))))
 
 ;; Helpers
 ;;
