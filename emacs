@@ -458,7 +458,7 @@ Intended for use in display-buffer-alist."
 (global-set-key (kbd "M-u") #'upcase-dwim)
 (global-set-key (kbd "M-l") #'downcase-dwim)
 (defun ed/comment-patterns (&optional pattern)
-  "Comment out lines matching pattern (or \"XXX\" by default)"
+  "Comment out lines matching pattern (or XXX by default)"
   (interactive)
   (let* ((default-pattern "XXX")
 	 (pattern (or pattern
