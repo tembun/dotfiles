@@ -461,37 +461,58 @@ Intended for use in display-buffer-alist."
   "Comment out lines matching pattern (or XXX by default)."
   (interactive)
   (let* ((default-pattern "XXX")
-	 (pattern (or pattern
-		      (let ((input (read-from-minibuffer
-				    (format "Patterns to comment [%s]: " default-pattern))))
-			(if (string-empty-p input) default-pattern input))))
-	 (count 0))
-    (save-window-excursion
-      (save-mark-and-excursion
-	(atomic-change-group
-	  (goto-char (point-min))
-	  (while (re-search-forward pattern nil t)
-	    (setq count (1+ count))
-	    (comment-region (line-beginning-position)
-			    (line-end-position))))))
-    (if (= count 0)
-	(message "No matches found for: %s" pattern)
-      (message "Commented %d line%s matching: %s"
-	       count (if (= count 1) "" "s") pattern))))
+	 (pattern
+	  (or pattern
+	      (let ((input
+		     (read-from-minibuffer
+		      (format "Patterns to comment [%s]: "
+			      default-pattern))))
+		(if (string-empty-p input)
+		    default-pattern
+		  input))))
+	 (count 0)
+	 (beg (copy-marker
+	       (if (use-region-p) (region-beginning) (point-min))))
+	 (end (copy-marker
+	       (if (use-region-p) (region-end) (point-max))
+	       t)))
+    (unwind-protect
+	(save-mark-and-excursion
+	  (atomic-change-group
+	    (unless (eq buffer-undo-list t)
+	      (push (point) buffer-undo-list))
+	    (goto-char beg)
+	    (while (re-search-forward pattern end t)
+	      (setq count (1+ count))
+	      (comment-region (line-beginning-position)
+			      (line-end-position))))
+	  (set-marker beg nil)
+	  (set-marker end nil))
+      (if (= count 0)
+	  (message "No matches found for: %s" pattern)
+	(message "Commented %d line%s matching: %s"
+		 count
+		 (if (= count 1) "" "s")
+		 pattern)))))
 (defun ed/flush-lines (&optional pattern)
   "Flush lines matching pattern (or XXX by default)."
   (interactive)
   (let* ((default-pattern "XXX")
 	 (pattern (or pattern
-		     (let ((input (read-from-minibuffer (format "Patterns to flush [%s]: " default-pattern))))
-		       (if (string-empty-p input) default-pattern input)))))
+		      (let ((input (read-from-minibuffer
+				    (format "Patterns to flush [%s]: " default-pattern))))
+			(if (string-empty-p input)
+			    default-pattern
+			  input))))
+	 (beg (if (use-region-p) (region-beginning) (point-min)))
+	 (end (if (use-region-p) (region-end) (point-max))))
     (save-mark-and-excursion
       (atomic-change-group
 	(unless (eq buffer-undo-list t)
 	  (push (point) buffer-undo-list))
-	(goto-char (point-min))
+	(goto-char beg)
 	(redisplay)
-	(flush-lines pattern (point-min) (point-max))))))
+	(flush-lines pattern beg end)))))
 (global-set-key (kbd "M-\\") #'(lambda ()
 				 (interactive)
 				 (if current-prefix-arg
