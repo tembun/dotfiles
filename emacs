@@ -52,6 +52,7 @@
 ;; Unsetting default keybindings
 ;;
 (global-unset-key (kbd "C-x m"))	; By default it's used for compose-mail
+(global-unset-key (kbd "C-x C-n"))	; By default it's used for set-goal-column
 
 ;; Appearance
 ;;
