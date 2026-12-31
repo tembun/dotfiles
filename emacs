@@ -70,6 +70,11 @@
 (set-face-attribute 'fringe
 		    nil
 		    :foreground (face-foreground 'line-number-current-line))
+;; It's, for instance, used to highlight corresponding ASCII characters in hexl-mode.
+(set-face-attribute 'highlight nil
+		    :background "#96a6c8"
+		    :foreground "#181818"
+		    :weight 'bold)
 ;; Font
 ;;
 (defun font/set ()
