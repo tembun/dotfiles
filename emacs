@@ -463,6 +463,8 @@ Intended for use in display-buffer-alist."
 (global-set-key (kbd "C-<return>") #'default-indent-new-line)
 (global-set-key (kbd "M-u") #'upcase-dwim)
 (global-set-key (kbd "M-l") #'downcase-dwim)
+(global-unset-key (kbd "C-x C-u"))	; By default it's used for upcase-region
+(global-unset-key (kbd "C-x C-l"))	; By default it's used for downcase-region
 (defun ed/comment-lines (&optional pattern)
   "Comment out lines matching pattern (or XXX by default)."
   (interactive)
