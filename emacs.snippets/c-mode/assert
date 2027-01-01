@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: assert(3)
+# key: ass
+# expand-env: ((yas-indent-line 'fixed))
+# --
+assert($1);$0
