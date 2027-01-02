@@ -223,7 +223,7 @@
     (if (fboundp 'font-lock-flush)
 	(font-lock-flush)
       (with-no-warnings (font-lock-fontify-buffer)))))
-(defvar vis/hl-text-anchors-exclude-modes '(shell-mode))
+(defvar vis/hl-text-anchors-exclude-modes '(shell-mode dired-mode))
 (add-hook 'after-change-major-mode-hook #'(lambda ()
 					    (unless (memq major-mode vis/hl-text-anchors-exclude-modes)
 					      (vis/hl-text-anchors-local-mode))))
