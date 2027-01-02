@@ -211,7 +211,7 @@
 		    :weight bold)))
   "Face for info text anchors like NOTE, KLUDGE and so on.")
 (defvar vis/hl-text-anchors
-  '(("\\<\\(XXX\\|TODO\\|FIXME\\|BUG\\|DBG\\)\\>" 1 'face/text-anchor-urgent prepend)
+  '(("\\<\\(XXX\\|YYY\\|TODO\\|FIXME\\|BUG\\)\\>" 1 'face/text-anchor-urgent prepend)
     ("\\<\\(NOTE\\|HACK\\|KLUDGE\\|WARN\\)\\>" 1 'face/text-anchor-info prepend)))
 (define-minor-mode vis/hl-text-anchors-local-mode
   "Highlight text anchors like XXX, TODO, KLUDGE and so on in the buffer."
@@ -223,10 +223,7 @@
     (if (fboundp 'font-lock-flush)
 	(font-lock-flush)
       (with-no-warnings (font-lock-fontify-buffer)))))
-(defvar vis/hl-text-anchors-exclude-modes '(shell-mode dired-mode))
-(add-hook 'after-change-major-mode-hook #'(lambda ()
-					    (unless (memq major-mode vis/hl-text-anchors-exclude-modes)
-					      (vis/hl-text-anchors-local-mode))))
+(add-hook 'after-change-major-mode-hook #'vis/hl-text-anchors-local-mode)
 ;; Rainbow mode (display colors by their names or codes)
 (pkg/require 'rainbow-mode)
 (add-hook 'prog-mode-hook #'rainbow-mode)
