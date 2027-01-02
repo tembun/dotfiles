@@ -1,5 +1,9 @@
 # For the benefit of emacs users: -*- shell-script -*-
 
+# (Control + Tab) screen zoomer
+"xzm"
+m:0x4 + c:23
+
 # (Alt+Home) temporary full screenshot
 "scrot -F /tmp/%H_%M_%S.png"
 m:0x8 + c:110
